@@ -1,12 +1,12 @@
 from app.schemas.news_schema import Article
 from app.schemas.boundled_schema import BoundledResponses
-from app.core.config import BACKEND_ADDRESS
+from app.core.config import BACKEND_ADDRESS, settings
 import httpx
 import asyncio
 
 async def _call_api(client: httpx.AsyncClient, endpoint: str) -> httpx.Response | None:
     url = BACKEND_ADDRESS + endpoint
-    response = await client.get(url)
+    response = await client.get(url, headers={'API_KEY': settings.api_key})
     try:
         response.raise_for_status()
         return response
